@@ -1,0 +1,37 @@
+# Compilação e depuração
+/build/
+*.o
+*.obj
+*.out
+*.exe
+*.dSYM/
+*.gcda
+*.gcno
+core
+core.[0-9]*
+/f5
+/corrigido
+/experimentos
+/experimento_geradores
+/teste_histograma
+/teste_vetor
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editores e configurações locais
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key

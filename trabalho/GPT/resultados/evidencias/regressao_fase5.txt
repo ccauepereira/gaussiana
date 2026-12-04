@@ -1,0 +1,60 @@
+$ make teste
+"build/teste_histograma"
+OK uniforme deterministico | frequencias: 2 2 2 2 | total: 8
+OK mesmo vetor com duas classes | frequencias: 4 4 | total: 8
+OK concentrado | frequencias: 5 0 0 0 | total: 5
+OK concentrado no interior do intervalo explicito | frequencias: 0 5 0 | total: 5
+OK assimetrico com classe desocupada | frequencias: 1 2 0 4 | total: 7
+OK negativos e amplitude indivisivel | frequencias: 2 2 2 | total: 6
+OK mais classes que inteiros no intervalo | frequencias: 1 0 1 0 0 | total: 2
+OK INT_MIN e INT_MAX | frequencias: 2 2 | total: 4
+OK INT_MIN e INT_MAX em classe unica | frequencias: 4 | total: 4
+OK fronteiras | 8 valores testados isoladamente, uma classe por valor
+OK entradas invalidas | 11 rejeicoes com estado definido
+OK saida ASCII | barras: 15 30 0 60 | soma exibida: 100.00%
+
+Amostra assimetrica
+Amostras: 7 | Classes: 4 | Intervalo: [0, 3]
+Classe  Limites inclusivos          Frequencia   Relativa | Barra
+     1  [          0,           0]           1    14.29% | ***************
+     2  [          1,           1]           2    28.57% | ******************************
+     3  [          2,           2]           0     0.00% | 
+     4  [          3,           3]           4    57.14% | ************************************************************
+OK arredondamento | soma exibida: 99.99% | 2 classes vazias | 1 barra de 0 com frequencia positiva
+
+Todos os grupos de testes passaram.
+"build/teste_vetor"
+OK maximo e minimo em vetores negativos e unitarios
+OK 20 extremos inclusivos: ordem, cobertura, indices e acordo com histograma
+OK preenchimento deterministico e rejeicao de argumentos invalidos
+OK reinicio da reserva apos numero impar de chamadas
+python3 -E trabalho/GPT/testes/teste_cli.py "build/corrigido"
+OK interface: 14 entradas rejeitadas; 4 execucoes validas; semente reproduzivel
+
+$ make experimentos CSV=trabalho/GPT/resultados/frequencias_fase5.csv
+LC_ALL=C "build/experimentos" "trabalho/GPT/resultados/frequencias_fase5.csv"
+Semente 12345 | 1000000 retornos e classificacoes iguais elemento a elemento
+n=10000 | contagens iguais ao histograma bruto | TV original/normal=38.226066% | TV corrigido/normal=0.864181% | TV original/uniforme=1.540000%
+n=100000 | contagens iguais ao histograma bruto | TV original/normal=37.159066% | TV corrigido/normal=0.454722% | TV original/uniforme=0.322000%
+n=1000000 | contagens iguais ao histograma bruto | TV original/normal=37.075966% | TV corrigido/normal=0.136656% | TV original/uniforme=0.215900%
+Semente 2026 | 1000000 retornos e classificacoes iguais elemento a elemento
+n=10000 | contagens iguais ao histograma bruto | TV original/normal=36.646066% | TV corrigido/normal=1.135312% | TV original/uniforme=0.930000%
+n=100000 | contagens iguais ao histograma bruto | TV original/normal=37.019066% | TV corrigido/normal=0.270935% | TV original/uniforme=0.335000%
+n=1000000 | contagens iguais ao histograma bruto | TV original/normal=37.121666% | TV corrigido/normal=0.101410% | TV original/uniforme=0.257400%
+Semente 314159 | 1000000 retornos e classificacoes iguais elemento a elemento
+n=10000 | contagens iguais ao histograma bruto | TV original/normal=37.056066% | TV corrigido/normal=1.221655% | TV original/uniforme=0.830000%
+n=100000 | contagens iguais ao histograma bruto | TV original/normal=37.125066% | TV corrigido/normal=0.174622% | TV original/uniforme=0.479000%
+n=1000000 | contagens iguais ao histograma bruto | TV original/normal=37.115266% | TV corrigido/normal=0.106446% | TV original/uniforme=0.233500%
+
+Verificacao cruzada de CSVs, terminal e evidencias historicas
+Fase 3: dois CSVs e terminal iguais byte a byte. Fase 4: CSV e blocos numericos do terminal iguais.
+Fase 5: 90 linhas comparadas com Fase 4; recompilacao com sanitizers e repeticao geraram CSV identico.
+Quatro histogramas novos no terminal: 40 linhas conferidas com os CSVs e barras verificadas.
+1369c595151c0f979ccf0cb60b3fbf51081a8cf7246d911670ddef715882636e trabalho/daniel/f5.c
+056e3c913c09737f6dfad80b93172a05216388d8c88e5e4799cdeb9cfbbc7c01 trabalho/daniel/analiseAP01.pdf
+f1a2c8685abedd1dcd25b5f938c076087363f8a6a80cbc8be824aab05313e9f3 trabalho/GPT/resultados/frequencias_fase3.csv
+27c7db1d0335dd04a59cc555fac96724a098a4c550a04696c04203e6501aed53 trabalho/GPT/resultados/estatisticas_fase3.csv
+15bcaeb0234f1b6c4e5c8b202876c5ef65efa8458306b63473c2989c2c883b4f trabalho/GPT/resultados/frequencias_fase4.csv
+8fb921ef5118e4d5f7b551f8f95c297c37f4bc5fed26cdaef711273ec1de0cba trabalho/GPT/resultados/evidencias/resultados_fase3.txt
+c97c024b3560094bb732fe719491e959e80f1e4b948c780c756521c2ba4168d0 trabalho/GPT/resultados/evidencias/resultados_fase4.txt
+9ad887973789d8c0438bcda5d6e658a0d8e1aec4381bb9b0d034dd19f6b3e3ab trabalho/GPT/resultados/evidencias/original_fase4.txt

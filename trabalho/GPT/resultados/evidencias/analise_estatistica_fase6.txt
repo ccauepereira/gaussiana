@@ -1,0 +1,51 @@
+Fase 6 | recálculo dos quatro CSVs históricos em Python 3 (biblioteca padrão)
+Verificados 90 histogramas da Fase 3, 30 da Fase 4 e 90 classes (nove grupos) da Fase 5.
+Contagens, limites, referências e TV reconciliados; prefixos e sementes preservados.
+TV = 0,5 * soma(abs(frequência/total da amostra - probabilidade de referência)); valores abaixo em %.
+
+Prefixos | frequências agrupadas entre sementes; condicional = excluir saturados e renormalizar
+n por semente | faixa de % nos 10 restos | TV bruta (faixa entre sementes) | TV bruta agrupada | TV cond. agrupada | sementes acima de 10% (0/7)
+100 | 6.66667 a 15.66667 | 14.00000 a 25.00000 | 12.66667 | 12.66667 | 0/1
+1000 | 8.86667 a 10.63333 | 2.50000 a 3.90000 | 2.20000 | 2.16578 | 2/0
+10000 | 9.82333 a 10.30333 | 0.83000 a 1.54000 | 0.58000 | 0.55611 | 3/1
+100000 | 9.92033 a 10.13067 | 0.32200 a 0.47900 | 0.25167 | 0.15776 | 2/3
+1000000 | 9.93257 a 10.12777 | 0.21590 a 0.25740 | 0.22293 | 0.06825 | 3/3
+
+Por semente, n=1000000 | bruto -> condicional (%)
+semente | total sem saturação | resto 0 | resto 7 | resto 4 | TV bruta -> condicional
+12345 | 997164 | 10.05020 -> 9.93979 | 10.14630 -> 10.02974 | 9.92040 -> 9.94861 | 0.21590 -> 0.15069
+2026 | 997347 | 10.10410 -> 9.99662 | 10.14680 -> 10.04214 | 9.95500 -> 9.98148 | 0.25740 -> 0.10176
+314159 | 997335 | 10.13120 -> 10.02311 | 10.09020 -> 9.98511 | 9.92230 -> 9.94881 | 0.23350 -> 0.10102
+
+Agregado n=3000000 | resto | total | saturado | não saturado | excesso vs. 300000 | % bruta | % cond. | z nominal bruto | z nominal cond.
+0 | 302855 | 4074 | 298781 | +2855 | 10.09517 | 9.98651 | +5.49 | -0.78
+1 | 299371 | 0 | 299371 | -629 | 9.97903 | 10.00623 | -1.21 | +0.36
+2 | 299382 | 0 | 299382 | -618 | 9.97940 | 10.00660 | -1.19 | +0.38
+3 | 299894 | 0 | 299894 | -106 | 9.99647 | 10.02371 | -0.20 | +1.37
+4 | 297977 | 0 | 297977 | -2023 | 9.93257 | 9.95964 | -3.89 | -2.33
+5 | 299565 | 0 | 299565 | -435 | 9.98550 | 10.01271 | -0.84 | +0.73
+6 | 299017 | 0 | 299017 | -983 | 9.96723 | 9.99440 | -1.89 | -0.32
+7 | 303833 | 4080 | 299753 | +3833 | 10.12777 | 10.01900 | +7.38 | +1.10
+8 | 299114 | 0 | 299114 | -886 | 9.97047 | 9.99764 | -1.71 | -0.14
+9 | 298992 | 0 | 298992 | -1008 | 9.96640 | 9.99356 | -1.94 | -0.37
+TV bruta à mistura (base interior uniforme e saturações empíricas): 0.068067%
+Modelo gaussiano ideal: cauda 0.13498980%; referência aproximada 0/7 10.10799184%; demais 9.97300204%.
+Limite absoluto para o erro da parcela interior aproximada: 2.22926e-09.
+
+Pareamento Fase 5 | semente | n | % central original | % central corrigida | TV original/normal (%) | TV corrigido/normal (%)
+12345 | 10000 | 18.94000 | 44.84000 | 38.226066 | 0.864181
+12345 | 100000 | 19.83400 | 45.02100 | 37.159066 | 0.454722
+12345 | 1000000 | 19.92540 | 45.08460 | 37.075966 | 0.136656
+2026 | 10000 | 20.19000 | 46.13000 | 36.646066 | 1.135312
+2026 | 100000 | 20.04500 | 45.28300 | 37.019066 | 0.270935
+2026 | 1000000 | 19.89750 | 45.13980 | 37.121666 | 0.101410
+314159 | 10000 | 20.35000 | 44.45000 | 37.056066 | 1.221655
+314159 | 100000 | 19.97200 | 45.02400 | 37.125066 | 0.174622
+314159 | 1000000 | 19.93130 | 45.14480 | 37.115266 | 0.106446
+
+Geradores | 3 milhões por gerador | média agregada | desvio-padrão amostral agregado | TV média, 10 classes (%)
+rand | 1073621382.065 | 619821709.930 | 0.114133
+soma12 | 1073735806.985 | 179028173.443 | 0.068778
+randn | 1073594283.401 | 357183498.905 | 0.114838
+
+Os quatro histogramas ASCII arquivados foram reconciliados com os CSVs (40 linhas).

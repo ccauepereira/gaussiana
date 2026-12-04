@@ -1,0 +1,4 @@
+$ make histogramas
+/bin/bash: -c: line 2: syntax error: unexpected end of file
+make: *** [Makefile:65: histogramas] Error 2
+Codigo de saida: 2
