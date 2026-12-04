@@ -10,7 +10,7 @@ DANIEL := trabalho/daniel
 PROJETO := $(GPT)/projeto_corrigido
 EXPERIMENTOS := $(GPT)/experimentos
 NUCLEO := $(BUILD)/vetor.o $(BUILD)/histograma.o
-BINARIOS := original corrigido experimentos experimento_geradores teste_histograma teste_vetor
+BINARIOS := original corrigido experimentos experimento_geradores teste_histograma teste_vetor quadros_animacao
 OBJETOS := histograma.o vetor.o f5_funcoes.o
 
 N ?= 100000
@@ -18,7 +18,7 @@ OP ?= 0
 SEMENTE ?= 12345
 CSV ?= $(BUILD)/frequencias_fase5.csv
 
-.PHONY: all teste original corrigido histogramas experimentos fase3 fase4 limpar
+.PHONY: all teste original corrigido histogramas experimentos dados-animacao fase3 fase4 limpar
 all: $(addprefix $(BUILD)/,$(BINARIOS))
 
 $(BUILD):
@@ -45,6 +45,9 @@ $(BUILD)/experimentos: $(EXPERIMENTOS)/comparacao.c $(NUCLEO) $(BUILD)/f5_funcoe
 
 $(BUILD)/experimento_geradores: $(EXPERIMENTOS)/geradores.c $(BUILD)/histograma.o
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 $(AVISOS) -I$(PROJETO) $^ $(LDFLAGS) $(LDLIBS) -o "$@"
+
+$(BUILD)/quadros_animacao: $(EXPERIMENTOS)/quadros_animacao.c $(BUILD)/histograma.o $(BUILD)/f5_funcoes.o $(PROJETO)/vetor.h
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 $(AVISOS) -I$(PROJETO) $(filter %.c %.o,$^) $(LDFLAGS) $(LDLIBS) -o "$@"
 
 $(BUILD)/teste_histograma: $(GPT)/testes/teste_histograma.c $(BUILD)/histograma.o
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 $(AVISOS) -I$(PROJETO) $^ $(LDFLAGS) $(LDLIBS) -o "$@"
@@ -73,6 +76,11 @@ histogramas: $(BUILD)/experimento_geradores $(BUILD)/experimentos $(BUILD)/corri
 
 experimentos: $(BUILD)/experimentos
 	LC_ALL=C "$(BUILD)/experimentos" "$(CSV)"
+
+dados-animacao: $(BUILD)/quadros_animacao
+	LC_ALL=C "$(BUILD)/quadros_animacao" "$(BUILD)/dados_animacao.csv" "$(BUILD)/exemplos_transformacao.csv"
+	python3 -E $(GPT)/testes/validar_dados_animacao.py "$(BUILD)"
+	cp -- "$(BUILD)/dados_animacao.csv" "$(BUILD)/exemplos_transformacao.csv" "$(GPT)/resultados/"
 
 fase3:
 	bash $(EXPERIMENTOS)/executar_fase3.sh "$(abspath $(BUILD)/fase3)"

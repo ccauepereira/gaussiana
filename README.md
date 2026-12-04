@@ -101,6 +101,19 @@ O ponto de entrada da solução é [`corrigido.c`](trabalho/GPT/projeto_corrigid
 
 Os dados agregados estão em [`frequencias_fase3.csv`](trabalho/GPT/resultados/frequencias_fase3.csv), [`frequencias_fase4.csv`](trabalho/GPT/resultados/frequencias_fase4.csv) e [`frequencias_fase5.csv`](trabalho/GPT/resultados/frequencias_fase5.csv). Os registros completos de terminal ficam em [`resultados/evidencias/`](trabalho/GPT/resultados/evidencias/).
 
+### Dados para visualização — Fase 7A
+
+~~~bash
+make dados-animacao
+~~~
+
+O exportador liga a função `randn()` do código original e aplica, a cada retorno, `Y % 10` e a classificação usada pela solução corrigida. Ele usa a semente `12345` e 100.000 amostras. O alvo grava os CSVs em `trabalho/GPT/resultados/` depois de validar cada estado e conferir os marcos com as Fases 4 e 5.
+
+- [`dados_animacao.csv`](trabalho/GPT/resultados/dados_animacao.csv) tem 225 estados cumulativos de dez linhas. Os prefixos vão de 20 a 100 de dez em dez, até 1.000 de 25 em 25, até 10.000 de 100 em 100 e até 100.000 de 1.000 em 1.000. As proporções estão em frações de 0 a 1.
+- [`exemplos_transformacao.csv`](trabalho/GPT/resultados/exemplos_transformacao.csv) reúne o primeiro valor observado em cada faixa corrigida, em ordem de classe. A posição começa em 1 e identifica o retorno na mesma sequência.
+
+As contagens são observações acumuladas e podem alimentar a etapa de animação diretamente.
+
 ## Observações técnicas
 
 - O perfil em sino é **aproximado**, não uma distribuição normal contínua perfeita: `randn()` aplica Box–Muller, escala, saturação em `[0, RAND_MAX]` e conversão para inteiro.
