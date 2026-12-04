@@ -87,9 +87,11 @@ A correção também foi conferida em **3 milhões de valores** (três sementes)
 
 O módulo soma a probabilidade de todos os inteiros que dão o mesmo resto:
 
-$$
-P(D=d)=\sum_{\substack{0\le y\le M\\ y \bmod 10=d}}P(Y=y),\qquad M=\text{RAND\_MAX}.
-$$
+```math
+P(D=d) = \sum_{y \,:\, y \bmod 10 = d} P(Y=y), \qquad 0 \le y \le M
+```
+
+em que `M = RAND_MAX`.
 
 Como cada resto reúne valores do centro e das caudas, a concentração central desaparece e o histograma fica **aproximadamente** (não exatamente) uniforme. A saturação do gerador nas extremidades deixa pequenos desvios, sobretudo nos restos `0` e `7` (note que `RAND_MAX % 10 = 7`). Detalhes em [`analise_estatistica_fase6.txt`](trabalho/GPT/resultados/evidencias/analise_estatistica_fase6.txt).
 
